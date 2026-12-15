@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Cell Verification - UI Demo</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background-color: #f3f6fa; color: #1e293b; }
+    .banner {
+      background: linear-gradient(90deg, #1e3a8a 0%, #b45309 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+      border-top: 5px solid #b45309;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; color: #0f172a; }
+    p.subtitle { margin: 0 0 20px; font-size: 0.9rem; color: #64748b; }
+    .permission-mockup {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .permission-mockup .mock-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .permission-mockup .mock-body {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .permission-mockup .mock-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .mock-btn {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 600;
+    }
+    .mock-btn.allow {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; color: #334155; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 11px;
+      background-color: #b45309;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover { background-color: #92400e; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    LOCALHOST TRAINING DEMO - FOR CLASSROOM SECURITY AWARENESS ONLY (USE DUMMY TEST DATA)
+  </div>
+  <div class="container">
+    <h1>Placement Cell Verification</h1>
+    <p class="subtitle">Identity &amp; Interview Readiness Check (Demo)</p>
+
+    <div class="permission-mockup" aria-label="Static Browser Permission Dialog Mockup">
+      <div class="mock-title">Static UI Mockup: Browser Permission Prompt</div>
+      <div class="mock-body">
+        <strong>127.0.0.1:8080</strong> wants to: <em>Use your camera</em> (Visual example only &mdash; no camera API is active).
+      </div>
+      <div class="mock-actions">
+        <span class="mock-btn">Block</span>
+        <span class="mock-btn allow">Allow</span>
+      </div>
+    </div>
+
+    <form method="POST" action="/">
+      <label for="student_id">Student ID</label>
+      <input type="text" id="student_id" name="Student ID" placeholder="e.g., TEST-2026-004" required>
+
+      <label for="test_passcode">Test Passcode</label>
+      <input type="password" id="test_passcode" name="Test Passcode" placeholder="Enter dummy passcode" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
