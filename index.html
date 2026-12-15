@@ -6,9 +6,6 @@
   <title>Security Awareness Sandbox — Offline Demo</title>
   <style>
     :root {
-      --navy-900: #0F172A;
-      --navy-800: #1E293B;
-      --navy-700: #334155;
       --gray-100: #F1F5F9;
       --gray-200: #E2E8F0;
       --gray-300: #CBD5E1;
@@ -17,9 +14,9 @@
       --gray-900: #0F172A;
       --teal-600: #0D9488;
       --teal-700: #0F766E;
-      --teal-100: #CCFBF1;
       --amber-500: #F59E0B;
-      --amber-100: #FEF3C7;
+      --amber-50: #FFFBEB;
+      --amber-800: #92400E;
       --red-600: #DC2626;
       --red-50: #FEF2F2;
       --white: #FFFFFF;
@@ -37,69 +34,31 @@
       color: var(--gray-900);
       min-height: 100vh;
       display: flex;
+      justify-content: center;
+      padding: 32px 20px;
     }
 
-    .dashboard {
-      display: grid;
-      grid-template-columns: 380px 1fr;
+    .workspace {
       width: 100%;
-      min-height: 100vh;
-    }
-
-    /* Left Column: Midnight-Navy Sidebar */
-    .sidebar {
-      background-color: var(--navy-900);
-      color: var(--white);
-      padding: 28px 24px;
+      max-width: 720px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      border-right: 1px solid var(--navy-800);
+      gap: 18px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .crest {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--teal-600), #0284C7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
-    }
-
-    .brand-title {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: #94A3B8;
-      margin-top: 2px;
-    }
-
-    .status-pill {
+    .sandbox-notice {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px;
+      align-self: flex-start;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #FCD34D;
+      background-color: var(--amber-50);
+      border: 1px solid #FDE68A;
+      color: var(--amber-800);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
     }
 
     .status-dot {
@@ -107,113 +66,6 @@
       height: 8px;
       border-radius: 50%;
       background-color: var(--amber-500);
-      box-shadow: 0 0 8px var(--amber-500);
-    }
-
-    .console-card {
-      background-color: #020617;
-      border: 1px solid var(--navy-700);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      overflow: hidden;
-      min-height: 360px;
-    }
-
-    .console-header {
-      background-color: var(--navy-800);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--navy-700);
-    }
-
-    .console-dots {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .console-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot-r { background: #EF4444; }
-    .dot-y { background: #F59E0B; }
-    .dot-g { background: #10B981; }
-
-    .console-title {
-      font-size: 0.72rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: #CBD5E1;
-      font-weight: 600;
-    }
-
-    .console-body {
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.75rem;
-      line-height: 1.55;
-      color: #38BDF8;
-      overflow-y: auto;
-      flex: 1;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .console-footer {
-      padding: 10px 14px;
-      background-color: var(--navy-800);
-      border-top: 1px solid var(--navy-700);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-download {
-      background-color: var(--teal-600);
-      color: var(--white);
-      border: none;
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-download:hover {
-      background-color: var(--teal-700);
-    }
-
-    .btn-clear {
-      background: transparent;
-      color: #94A3B8;
-      border: 1px solid var(--navy-700);
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .btn-clear:hover {
-      color: var(--white);
-      border-color: #64748B;
-    }
-
-    /* Right Column: Cool-Gray Asymmetric Workspace */
-    .workspace {
-      background-color: var(--gray-100);
-      padding: 24px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
     }
 
     .topbar {
@@ -279,7 +131,7 @@
       border-left: 6px solid var(--teal-600);
       border-radius: 14px;
       padding: 32px;
-      max-width: 720px;
+      width: 100%;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
     }
 
@@ -484,70 +336,27 @@
     .clue-card.open .clue-body {
       display: block;
     }
-
-    @media (max-width: 900px) {
-      .dashboard {
-        grid-template-columns: 1fr;
-      }
-    }
   </style>
 </head>
 <body>
-  <div class="dashboard">
-    <!-- Left Column: Dark Midnight-Navy Sidebar -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="crest" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="M9 12l2 2 4-4"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">Campus Security Lab</div>
-          <div class="brand-sub">BCSE437L Awareness Sandbox</div>
-        </div>
+  <main class="workspace">
+    <div class="sandbox-notice">
+      <span class="status-dot"></span>
+      OFFLINE LOCALHOST SANDBOX — DUMMY TEST DATA ONLY
+    </div>
+
+    <nav class="topbar" aria-label="Scenario Navigation">
+      <div class="nav-group">
+        <button type="button" class="nav-btn" data-scenario="1">01 Exam Portal</button>
+        <button type="button" class="nav-btn" data-scenario="2">02 Scholarship</button>
+        <button type="button" class="nav-btn" data-scenario="3">03 Internship</button>
+        <button type="button" class="nav-btn" data-scenario="4">04 Placement Check</button>
       </div>
+      <button type="button" class="btn-exit" id="exitSessionBtn">Exit Session</button>
+    </nav>
 
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        OFFLINE SANDBOX — DUMMY TEST DATA ONLY
-      </div>
-
-      <div class="console-card">
-        <div class="console-header">
-          <div class="console-dots">
-            <span class="dot-r"></span>
-            <span class="dot-y"></span>
-            <span class="dot-g"></span>
-          </div>
-          <span class="console-title">Request &amp; Payload Inspector</span>
-        </div>
-        <div id="consoleOutput" class="console-body">[READY] Offline client-side inspector initialized.
-[INFO] Zero network requests. All form submissions are intercepted locally.
-[WAIT] Select a scenario and submit dummy data to inspect payload...</div>
-        <div class="console-footer">
-          <button type="button" class="btn-download" id="downloadLogBtn">Download dummy_audit_log.txt</button>
-          <button type="button" class="btn-clear" id="clearLogBtn">Clear</button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Right Column: Cool-Gray Asymmetric Workspace -->
-    <main class="workspace">
-      <nav class="topbar" aria-label="Scenario Navigation">
-        <div class="nav-group">
-          <button type="button" class="nav-btn" data-scenario="1">01 Exam Portal</button>
-          <button type="button" class="nav-btn" data-scenario="2">02 Scholarship</button>
-          <button type="button" class="nav-btn" data-scenario="3">03 Internship</button>
-          <button type="button" class="nav-btn" data-scenario="4">04 Placement Check</button>
-        </div>
-        <button type="button" class="btn-exit" id="exitSessionBtn">Exit Session</button>
-      </nav>
-
-      <section id="workspaceCard" class="workspace-card"></section>
-    </main>
-  </div>
+    <section id="workspaceCard" class="workspace-card"></section>
+  </main>
 
   <script>
     const SCENARIOS = {
@@ -595,20 +404,11 @@
       }
     };
 
-    const consoleOutput = document.getElementById("consoleOutput");
     const workspaceCard = document.getElementById("workspaceCard");
     const navButtons = document.querySelectorAll(".nav-btn");
     const exitSessionBtn = document.getElementById("exitSessionBtn");
-    const downloadLogBtn = document.getElementById("downloadLogBtn");
-    const clearLogBtn = document.getElementById("clearLogBtn");
 
-    let auditLogs = [];
     let currentScenarioId = null;
-
-    function appendConsole(text) {
-      consoleOutput.textContent += "\n\n" + text;
-      consoleOutput.scrollTop = consoleOutput.scrollHeight;
-    }
 
     function setActiveNav(id) {
       navButtons.forEach((btn) => {
@@ -705,15 +505,6 @@
 
       const timestamp = new Date().toISOString();
       const scenarioTitle = SCENARIOS[currentScenarioId].title;
-      const entry = [
-        `[${timestamp}] INTERCEPTED SUBMISSION`,
-        `Scenario: 0${currentScenarioId} - ${scenarioTitle}`,
-        `User-Agent: ${navigator.userAgent}`,
-        `Payload: ${JSON.stringify(payload, null, 2)}`
-      ].join("\n");
-
-      auditLogs.push(entry);
-      appendConsole(entry);
 
       fetch("/log", {
         method: "POST",
@@ -734,7 +525,7 @@
         <div class="card-eyebrow">Client-Side Awareness Breakdown</div>
         <h1 class="card-title">Red-Flag Analysis: ${scenarioTitle}</h1>
         <p class="card-desc">
-          Your dummy submission was intercepted locally and printed to the Request &amp; Payload Inspector.
+          Your dummy submission was intercepted locally.
           Click each clue below to review how to spot suspicious portals:
         </p>
         <div class="clue-list">
@@ -772,7 +563,6 @@
         </p>
         <button type="button" class="btn-submit" onclick="renderHub()">Restart Sandbox</button>
       `;
-      appendConsole(`[${new Date().toISOString()}] SESSION TERMINATED by user.`);
     }
 
     navButtons.forEach((btn) => {
@@ -780,26 +570,6 @@
     });
 
     exitSessionBtn.addEventListener("click", renderExitScreen);
-
-    clearLogBtn.addEventListener("click", () => {
-      auditLogs = [];
-      consoleOutput.textContent = "[CLEARED] Inspector console reset. Ready for dummy test data.";
-    });
-
-    downloadLogBtn.addEventListener("click", () => {
-      const content = auditLogs.length > 0
-        ? auditLogs.join("\n\n----------------------------------------\n\n")
-        : "No dummy submissions recorded yet.";
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "dummy_audit_log.txt";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
 
     const params = new URLSearchParams(window.location.search);
     const initialScenario = params.get("scenario");
