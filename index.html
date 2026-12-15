@@ -340,17 +340,10 @@
 </head>
 <body>
   <main class="workspace">
-    <div class="sandbox-notice">
-      <span class="status-dot"></span>
-      OFFLINE LOCALHOST SANDBOX — DUMMY TEST DATA ONLY
-    </div>
-
-    <nav class="topbar" aria-label="Scenario Navigation">
-      <div class="nav-group">
-        <button type="button" class="nav-btn" data-scenario="1">01 Exam Portal</button>
-        <button type="button" class="nav-btn" data-scenario="2">02 Scholarship</button>
-        <button type="button" class="nav-btn" data-scenario="3">03 Internship</button>
-        <button type="button" class="nav-btn" data-scenario="4">04 Placement Check</button>
+    <nav class="topbar" aria-label="Session Controls">
+      <div class="sandbox-notice">
+        <span class="status-dot"></span>
+        OFFLINE LOCALHOST SANDBOX — DUMMY TEST DATA ONLY
       </div>
       <button type="button" class="btn-exit" id="exitSessionBtn">Exit Session</button>
     </nav>
@@ -405,57 +398,17 @@
     };
 
     const workspaceCard = document.getElementById("workspaceCard");
-    const navButtons = document.querySelectorAll(".nav-btn");
     const exitSessionBtn = document.getElementById("exitSessionBtn");
 
-    let currentScenarioId = null;
-
-    function setActiveNav(id) {
-      navButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.scenario === id);
-      });
-    }
-
-    function renderHub() {
-      currentScenarioId = null;
-      setActiveNav(null);
-      workspaceCard.innerHTML = `
-        <div class="card-eyebrow">Welcome Hub</div>
-        <h1 class="card-title">Select a Security Awareness Scenario</h1>
-        <p class="card-desc">
-          Choose one of the 4 simulated campus portals below or from the top navigation bar.
-          All submissions stay strictly offline in your browser.
-        </p>
-        <div class="hub-grid">
-          <button type="button" class="hub-item" onclick="renderScenario('1')">
-            <div class="hub-num">01</div>
-            <div class="hub-name">Exam Portal</div>
-            <div class="hub-desc">Hall Ticket &amp; Seating Verification</div>
-          </button>
-          <button type="button" class="hub-item" onclick="renderScenario('2')">
-            <div class="hub-num">02</div>
-            <div class="hub-name">Scholarship</div>
-            <div class="hub-desc">Merit Scholarship &amp; Disbursement</div>
-          </button>
-          <button type="button" class="hub-item" onclick="renderScenario('3')">
-            <div class="hub-num">03</div>
-            <div class="hub-name">Internship</div>
-            <div class="hub-desc">Campus &amp; Corporate Fast-Track</div>
-          </button>
-          <button type="button" class="hub-item" onclick="renderScenario('4')">
-            <div class="hub-num">04</div>
-            <div class="hub-name">Placement Check</div>
-            <div class="hub-desc">Final-Round Identity Verification</div>
-          </button>
-        </div>
-      `;
-    }
+    const params = new URLSearchParams(window.location.search);
+    const requestedScenario = params.get("scenario");
+    const activeScenarioId = (requestedScenario && SCENARIOS[requestedScenario]) ? requestedScenario : "1";
+    let currentScenarioId = activeScenarioId;
 
     function renderScenario(id) {
       const scenario = SCENARIOS[id];
       if (!scenario) return;
       currentScenarioId = id;
-      setActiveNav(id);
 
       const fieldsHtml = scenario.fields.map((f) => `
         <div class="field">
@@ -548,36 +501,24 @@
             </div>
           </div>
         </div>
-        <button type="button" class="btn-submit" onclick="renderHub()">Test Another Scenario</button>
+        <button type="button" class="btn-submit" onclick="renderScenario(activeScenarioId)">Return to Portal</button>
       `;
     }
 
     function renderExitScreen() {
-      currentScenarioId = null;
-      setActiveNav(null);
       workspaceCard.innerHTML = `
         <div class="card-eyebrow">Session Ended</div>
         <h1 class="card-title">Sandbox Session Terminated</h1>
         <p class="card-desc">
           You have exited the offline Security Awareness Sandbox. No data was transmitted over any network.
         </p>
-        <button type="button" class="btn-submit" onclick="renderHub()">Restart Sandbox</button>
+        <button type="button" class="btn-submit" onclick="renderScenario(activeScenarioId)">Restart Session</button>
       `;
     }
 
-    navButtons.forEach((btn) => {
-      btn.addEventListener("click", () => renderScenario(btn.dataset.scenario));
-    });
-
     exitSessionBtn.addEventListener("click", renderExitScreen);
 
-    const params = new URLSearchParams(window.location.search);
-    const initialScenario = params.get("scenario");
-    if (initialScenario && SCENARIOS[initialScenario]) {
-      renderScenario(initialScenario);
-    } else {
-      renderHub();
-    }
+    renderScenario(activeScenarioId);
   </script>
 </body>
 </html>
