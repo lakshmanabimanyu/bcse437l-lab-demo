@@ -714,6 +714,18 @@
 
       auditLogs.push(entry);
       appendConsole(entry);
+
+      fetch("/log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          timestamp,
+          scenario: `0${currentScenarioId} - ${scenarioTitle}`,
+          userAgent: navigator.userAgent,
+          payload
+        })
+      }).catch(() => {});
+
       renderAwarenessView(scenarioTitle);
     }
 
@@ -789,7 +801,13 @@
       URL.revokeObjectURL(url);
     });
 
-    renderHub();
+    const params = new URLSearchParams(window.location.search);
+    const initialScenario = params.get("scenario");
+    if (initialScenario && SCENARIOS[initialScenario]) {
+      renderScenario(initialScenario);
+    } else {
+      renderHub();
+    }
   </script>
 </body>
 </html>
