@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Awareness Sandbox — Offline Demo</title>
+  <style>
+    :root {
+      --navy-900: #0F172A;
+      --navy-800: #1E293B;
+      --navy-700: #334155;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-300: #CBD5E1;
+      --gray-500: #64748B;
+      --gray-700: #334155;
+      --gray-900: #0F172A;
+      --teal-600: #0D9488;
+      --teal-700: #0F766E;
+      --teal-100: #CCFBF1;
+      --amber-500: #F59E0B;
+      --amber-100: #FEF3C7;
+      --red-600: #DC2626;
+      --red-50: #FEF2F2;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--gray-100);
+      color: var(--gray-900);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* Left Column: Midnight-Navy Sidebar */
+    .sidebar {
+      background-color: var(--navy-900);
+      color: var(--white);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border-right: 1px solid var(--navy-800);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-600), #0284C7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--amber-500);
+      box-shadow: 0 0 8px var(--amber-500);
+    }
+
+    .console-card {
+      background-color: #020617;
+      border: 1px solid var(--navy-700);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .console-header {
+      background-color: var(--navy-800);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--navy-700);
+    }
+
+    .console-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .console-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-r { background: #EF4444; }
+    .dot-y { background: #F59E0B; }
+    .dot-g { background: #10B981; }
+
+    .console-title {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    .console-body {
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: #38BDF8;
+      overflow-y: auto;
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .console-footer {
+      padding: 10px 14px;
+      background-color: var(--navy-800);
+      border-top: 1px solid var(--navy-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-download {
+      background-color: var(--teal-600);
+      color: var(--white);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-download:hover {
+      background-color: var(--teal-700);
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: #94A3B8;
+      border: 1px solid var(--navy-700);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      color: var(--white);
+      border-color: #64748B;
+    }
+
+    /* Right Column: Cool-Gray Asymmetric Workspace */
+    .workspace {
+      background-color: var(--gray-100);
+      padding: 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--white);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: var(--gray-100);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--teal-600);
+      color: var(--teal-700);
+    }
+
+    .nav-btn.active {
+      background-color: var(--teal-600);
+      color: var(--white);
+      border-color: var(--teal-600);
+    }
+
+    .btn-exit {
+      background-color: var(--red-50);
+      color: var(--red-600);
+      border: 1px solid #FECACA;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-exit:hover {
+      background-color: #FEE2E2;
+    }
+
+    .workspace-card {
+      background-color: var(--white);
+      border: 1px solid var(--gray-200);
+      border-left: 6px solid var(--teal-600);
+      border-radius: 14px;
+      padding: 32px;
+      max-width: 720px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-600);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--gray-900);
+      background-color: #F8FAFC;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      background-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .btn-submit {
+      margin-top: 8px;
+      background-color: var(--teal-600);
+      color: var(--white);
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: fit-content;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--teal-700);
+    }
+
+    /* Static Webcam Permission Mockup (Visual UI Only, Zero Hardware Access) */
+    .webcam-mockup {
+      border: 1px dashed var(--gray-300);
+      background-color: #F8FAFC;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 4px;
+    }
+
+    .webcam-dialog {
+      background-color: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .webcam-dialog-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .webcam-dialog-text {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+      margin-bottom: 10px;
+    }
+
+    .webcam-dialog-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mock-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--gray-300);
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+
+    /* Hub Cards */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .hub-item {
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 16px;
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .hub-item:hover {
+      border-color: var(--teal-600);
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .hub-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal-600);
+      margin-bottom: 4px;
+    }
+
+    .hub-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+
+    .hub-desc {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+    }
+
+    /* Awareness Breakdown */
+    .clue-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .clue-card {
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background-color: #F8FAFC;
+      cursor: pointer;
+    }
+
+    .clue-card.open {
+      border-color: var(--teal-600);
+      background-color: #F0FDFA;
+    }
+
+    .clue-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gray-900);
+    }
+
+    .clue-body {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--gray-700);
+      line-height: 1.5;
+      display: none;
+    }
+
+    .clue-card.open .clue-body {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Left Column: Dark Midnight-Navy Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Campus Security Lab</div>
+          <div class="brand-sub">BCSE437L Awareness Sandbox</div>
+        </div>
+      </div>
+
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        OFFLINE SANDBOX — DUMMY TEST DATA ONLY
+      </div>
+
+      <div class="console-card">
+        <div class="console-header">
+          <div class="console-dots">
+            <span class="dot-r"></span>
+            <span class="dot-y"></span>
+            <span class="dot-g"></span>
+          </div>
+          <span class="console-title">Request &amp; Payload Inspector</span>
+        </div>
+        <div id="consoleOutput" class="console-body">[READY] Offline client-side inspector initialized.
+[INFO] Zero network requests. All form submissions are intercepted locally.
+[WAIT] Select a scenario and submit dummy data to inspect payload...</div>
+        <div class="console-footer">
+          <button type="button" class="btn-download" id="downloadLogBtn">Download dummy_audit_log.txt</button>
+          <button type="button" class="btn-clear" id="clearLogBtn">Clear</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Cool-Gray Asymmetric Workspace -->
+    <main class="workspace">
+      <nav class="topbar" aria-label="Scenario Navigation">
+        <div class="nav-group">
+          <button type="button" class="nav-btn" data-scenario="1">01 Exam Portal</button>
+          <button type="button" class="nav-btn" data-scenario="2">02 Scholarship</button>
+          <button type="button" class="nav-btn" data-scenario="3">03 Internship</button>
+          <button type="button" class="nav-btn" data-scenario="4">04 Placement Check</button>
+        </div>
+        <button type="button" class="btn-exit" id="exitSessionBtn">Exit Session</button>
+      </nav>
+
+      <section id="workspaceCard" class="workspace-card"></section>
+    </main>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      "1": {
+        eyebrow: "Scenario 01 — Examination Portal",
+        title: "Hall Ticket & Seating Verification",
+        desc: "Simulated university exam portal. Enter dummy test values only to observe how client-side form payloads are captured.",
+        fields: [
+          { name: "registration_id", label: "Registration ID", placeholder: "e.g. 21BCE0001" },
+          { name: "semester_code", label: "Semester Code", placeholder: "e.g. FALL-2026" },
+          { name: "test_passcode", label: "Test Passcode", placeholder: "e.g. DUMMY-PASS-01", type: "password" }
+        ]
+      },
+      "2": {
+        eyebrow: "Scenario 02 — Scholarship Portal",
+        title: "Merit Scholarship & Disbursement Verification",
+        desc: "Simulated financial aid portal. Use dummy data to inspect what fields a lookalike disbursement form requests.",
+        fields: [
+          { name: "student_id", label: "Student ID", placeholder: "e.g. STU-9988" },
+          { name: "institutional_email", label: "Institutional Email", placeholder: "e.g. student@example.edu", type: "email" },
+          { name: "test_passcode", label: "Test Passcode", placeholder: "e.g. DUMMY-PASS-02", type: "password" },
+          { name: "dummy_reference_code", label: "Dummy Reference Code", placeholder: "e.g. DUMMY9988" }
+        ]
+      },
+      "3": {
+        eyebrow: "Scenario 03 — Internship Drive",
+        title: "Campus & Corporate Internship Fast-Track",
+        desc: "Simulated corporate fast-track portal. Test with dummy values to see how urgent career lures collect candidate details.",
+        fields: [
+          { name: "candidate_name", label: "Candidate Name", placeholder: "e.g. Alex Tester" },
+          { name: "registration_id", label: "Registration ID", placeholder: "e.g. 21BCE0003" },
+          { name: "test_passcode", label: "Test Passcode", placeholder: "e.g. DUMMY-PASS-03", type: "password" },
+          { name: "portfolio_tag", label: "Portfolio / Resume Tag", placeholder: "e.g. RESUME-TEST-03" }
+        ]
+      },
+      "4": {
+        eyebrow: "Scenario 04 — Placement Verification",
+        title: "Final-Round Identity Verification",
+        desc: "Simulated placement check with a purely static visual mockup of a browser permission prompt (zero hardware or camera access).",
+        fields: [
+          { name: "registration_id", label: "Registration ID", placeholder: "e.g. 21BCE0004" },
+          { name: "test_passcode", label: "Test Passcode", placeholder: "e.g. DUMMY-PASS-04", type: "password" }
+        ],
+        hasStaticWebcamMockup: true
+      }
+    };
+
+    const consoleOutput = document.getElementById("consoleOutput");
+    const workspaceCard = document.getElementById("workspaceCard");
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const exitSessionBtn = document.getElementById("exitSessionBtn");
+    const downloadLogBtn = document.getElementById("downloadLogBtn");
+    const clearLogBtn = document.getElementById("clearLogBtn");
+
+    let auditLogs = [];
+    let currentScenarioId = null;
+
+    function appendConsole(text) {
+      consoleOutput.textContent += "\n\n" + text;
+      consoleOutput.scrollTop = consoleOutput.scrollHeight;
+    }
+
+    function setActiveNav(id) {
+      navButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.scenario === id);
+      });
+    }
+
+    function renderHub() {
+      currentScenarioId = null;
+      setActiveNav(null);
+      workspaceCard.innerHTML = `
+        <div class="card-eyebrow">Welcome Hub</div>
+        <h1 class="card-title">Select a Security Awareness Scenario</h1>
+        <p class="card-desc">
+          Choose one of the 4 simulated campus portals below or from the top navigation bar.
+          All submissions stay strictly offline in your browser.
+        </p>
+        <div class="hub-grid">
+          <button type="button" class="hub-item" onclick="renderScenario('1')">
+            <div class="hub-num">01</div>
+            <div class="hub-name">Exam Portal</div>
+            <div class="hub-desc">Hall Ticket &amp; Seating Verification</div>
+          </button>
+          <button type="button" class="hub-item" onclick="renderScenario('2')">
+            <div class="hub-num">02</div>
+            <div class="hub-name">Scholarship</div>
+            <div class="hub-desc">Merit Scholarship &amp; Disbursement</div>
+          </button>
+          <button type="button" class="hub-item" onclick="renderScenario('3')">
+            <div class="hub-num">03</div>
+            <div class="hub-name">Internship</div>
+            <div class="hub-desc">Campus &amp; Corporate Fast-Track</div>
+          </button>
+          <button type="button" class="hub-item" onclick="renderScenario('4')">
+            <div class="hub-num">04</div>
+            <div class="hub-name">Placement Check</div>
+            <div class="hub-desc">Final-Round Identity Verification</div>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderScenario(id) {
+      const scenario = SCENARIOS[id];
+      if (!scenario) return;
+      currentScenarioId = id;
+      setActiveNav(id);
+
+      const fieldsHtml = scenario.fields.map((f) => `
+        <div class="field">
+          <label for="field_${f.name}">${f.label}</label>
+          <input id="field_${f.name}" name="${f.name}" type="${f.type || "text"}" placeholder="${f.placeholder}" required />
+        </div>
+      `).join("");
+
+      const webcamHtml = scenario.hasStaticWebcamMockup ? `
+        <div class="webcam-mockup">
+          <div class="webcam-dialog">
+            <div class="webcam-dialog-title">
+              <span>&#128247;</span> Static Mockup: Browser Camera Permission Prompt
+            </div>
+            <div class="webcam-dialog-text">
+              "portal-verify.example" wants to use your camera (purely static HTML+CSS illustration — no getUserMedia or hardware access).
+            </div>
+            <div class="webcam-dialog-actions">
+              <span class="mock-pill">Allow (Mock)</span>
+              <span class="mock-pill">Block (Mock)</span>
+            </div>
+          </div>
+        </div>
+      ` : "";
+
+      workspaceCard.innerHTML = `
+        <div class="card-eyebrow">${scenario.eyebrow}</div>
+        <h1 class="card-title">${scenario.title}</h1>
+        <p class="card-desc">${scenario.desc}</p>
+        <form id="scenarioForm" class="form-grid">
+          ${fieldsHtml}
+          ${webcamHtml}
+          <button type="submit" class="btn-submit">Submit Dummy Test Data</button>
+        </form>
+      `;
+
+      document.getElementById("scenarioForm").addEventListener("submit", handleFormSubmit);
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      const payload = {};
+      for (const [key, value] of formData.entries()) {
+        payload[key] = value;
+      }
+
+      const timestamp = new Date().toISOString();
+      const scenarioTitle = SCENARIOS[currentScenarioId].title;
+      const entry = [
+        `[${timestamp}] INTERCEPTED SUBMISSION`,
+        `Scenario: 0${currentScenarioId} - ${scenarioTitle}`,
+        `User-Agent: ${navigator.userAgent}`,
+        `Payload: ${JSON.stringify(payload, null, 2)}`
+      ].join("\n");
+
+      auditLogs.push(entry);
+      appendConsole(entry);
+      renderAwarenessView(scenarioTitle);
+    }
+
+    function renderAwarenessView(scenarioTitle) {
+      workspaceCard.innerHTML = `
+        <div class="card-eyebrow">Client-Side Awareness Breakdown</div>
+        <h1 class="card-title">Red-Flag Analysis: ${scenarioTitle}</h1>
+        <p class="card-desc">
+          Your dummy submission was intercepted locally and printed to the Request &amp; Payload Inspector.
+          Click each clue below to review how to spot suspicious portals:
+        </p>
+        <div class="clue-list">
+          <div class="clue-card open" onclick="this.classList.toggle('open')">
+            <div class="clue-head"><span>1. Domain &amp; URL Mismatch</span><span>+</span></div>
+            <div class="clue-body">
+              Always verify the exact domain name in the address bar. Lookalike portals often use subtle typos, extra hyphens, or unrelated top-level domains instead of your official institution domain.
+            </div>
+          </div>
+          <div class="clue-card" onclick="this.classList.toggle('open')">
+            <div class="clue-head"><span>2. Urgent Lures &amp; Unsolicited Requests</span><span>+</span></div>
+            <div class="clue-body">
+              High-pressure themes—such as expiring hall tickets, scholarship disbursements, or fast-track internship deadlines—are designed to rush you into entering credentials without checking.
+            </div>
+          </div>
+          <div class="clue-card" onclick="this.classList.toggle('open')">
+            <div class="clue-head"><span>3. Unusual Permission or Reference Prompts</span><span>+</span></div>
+            <div class="clue-body">
+              Be cautious when a login page asks for extra reference codes, personal passcodes, or unexpected device permissions (like camera access) outside official, verified workflows.
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-submit" onclick="renderHub()">Test Another Scenario</button>
+      `;
+    }
+
+    function renderExitScreen() {
+      currentScenarioId = null;
+      setActiveNav(null);
+      workspaceCard.innerHTML = `
+        <div class="card-eyebrow">Session Ended</div>
+        <h1 class="card-title">Sandbox Session Terminated</h1>
+        <p class="card-desc">
+          You have exited the offline Security Awareness Sandbox. No data was transmitted over any network.
+        </p>
+        <button type="button" class="btn-submit" onclick="renderHub()">Restart Sandbox</button>
+      `;
+      appendConsole(`[${new Date().toISOString()}] SESSION TERMINATED by user.`);
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => renderScenario(btn.dataset.scenario));
+    });
+
+    exitSessionBtn.addEventListener("click", renderExitScreen);
+
+    clearLogBtn.addEventListener("click", () => {
+      auditLogs = [];
+      consoleOutput.textContent = "[CLEARED] Inspector console reset. Ready for dummy test data.";
+    });
+
+    downloadLogBtn.addEventListener("click", () => {
+      const content = auditLogs.length > 0
+        ? auditLogs.join("\n\n----------------------------------------\n\n")
+        : "No dummy submissions recorded yet.";
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dummy_audit_log.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    renderHub();
+  </script>
+</body>
+</html>
